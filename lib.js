@@ -39,3 +39,21 @@ export function printSummary(snap) {
     });
   }
 }
+
+const isZero = (bytes) => bytes.every((b) => b === 0);
+
+// Classifies well-known keyless account derivations by their raw AccountId32 layout.
+export function classifyAccount(publicKey) {
+  const b = Buffer.from(publicKey);
+  const tag = b.subarray(0, 4).toString('latin1');
+  if (tag === 'modl' && /^[\x20-\x7e]{8}$/.test(b.subarray(4, 12).toString('latin1')) && isZero(b.subarray(12))) {
+    return { type: 'pallet', detail: b.subarray(4, 12).toString('latin1') };
+  }
+  if ((tag === 'para' || tag === 'sibl') && isZero(b.subarray(8))) {
+    return { type: tag === 'para' ? 'parachain' : 'sibling', detail: String(b.readUInt32LE(4)) };
+  }
+  if (b.subarray(0, 6).toString('latin1') === 'Parent' && isZero(b.subarray(6))) {
+    return { type: 'parent', detail: 'relay chain' };
+  }
+  return null;
+}

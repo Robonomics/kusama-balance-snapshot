@@ -25,4 +25,12 @@ Top 10 holders:
    8. 4CvtoSt3yC9Gu5tyvhsWoHbXoJgdrcCc9D5T8dsN5ktCT9hU           13,692.0837 XRT  1.75%
    9. 4EyDkBo9fMn2KAFduFh38qNtGEH8WcTggQLwF3CocEqbKUon           12,473.5202 XRT  1.59%
   10. 4HoVN1uxYvwUdkuaBRuJnwLM2v6VRjDaM174PmgNo7JEWGir           10,848.9752 XRT  1.39% 
+
+Service accounts:
+  sibling    20900          4EoS5sU7RDXaKipEUvJCNkaKLoWFA94oicgF5cpgBoV1U9vR         49 XRT
+  parachain  2048           4EjTamxjRE8hNwo9Z1LFtxhXvpTYTw1R4YHKevXeb9cGCbQa          5 XRT
+  sibling    2090           4EoS5sTgv4dDKZVCbRMu7JtKFqxLEWFfG3DFRLykJD4YZwRm  22,668.61 XRT
+  sibling    2012           4EoS5sUJafknFho73VnmF3NS1yjUyFGhiDbR8C7GeEzXM8SH          1 XRT
+  sibling    1000           4EoS5sULywt6Ufde1YrzoZuT63Ch1a9CbSPE9BE28nwqyES9          6 XRT
+  sibling    2023           4EoS5sULnWMmy1zz5R3mN4QD5w24ZDY3o32T4rvT9UNBqiZV   9,904.36 XRT
 ```
