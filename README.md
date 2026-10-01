@@ -1,3 +1,45 @@
+# Robonomics Kusama balance snapshot
+
+## Pipeline
+
+Install dependencies once with `npm install`. `<n>` is the snapshot block number.
+
+1. **Fetch balances** at block `<n>` from the Robonomics Kusama parachain and put the result into the source directory `snapshot-<n>/`. Extra sources (e.g. balances on Kusama Asset Hub) are saved there as well.
+
+   ```
+   node snapshot.js <n> --out snapshot-<n>/parachain-balances.json
+   ```
+
+   Every `*.json` in `snapshot-<n>/` is either a full snapshot (`{ accounts: [...] }`, balance = free + reserved) or a plain `{ address: balance }` map.
+
+2. **Add Basilisk balances** (`snapshot-bsx.csv`, columns `Account`, `Total_XRT`, ...). This writes `snapshot-<n>/bsx.json` as `{ address: total }`.
+
+   ```
+   node bsx.js snapshot-bsx.csv [snapshot-<n> ...]
+   ```
+
+3. **Merge** all sources of each `snapshot-<n>/` into `snapshot-<n>.json`. Addresses are re-encoded with SS58 prefix 32, balances of the same address are summed, and service accounts (pallet, parachain sovereign `para`/`sibl` and `Parent` accounts) as well as balances below 0.01 XRT are dropped.
+
+   ```
+   node convert.js [snapshot-<n> ...]
+   ```
+
+4. **Check** the result: `node service-accounts.js snapshot-<n>.json` must report `0 service accounts`; `node summary.js <full snapshot>.json` prints totals and top holders of a full snapshot.
+
+5. **Map to H160** like `pallet_revive`, producing `snapshot-<n>-mapped.json` (`[[address, amount], ...]`; balances of accounts with the same H160 are summed).
+
+   ```
+   node map.js snapshot-<n>.json
+   ```
+
+6. **Build the Merkle tree** and per-address proofs into `xrt_merkle_proofs.json`.
+
+   ```
+   node genmerkle.cjs snapshot-<n>-mapped.json
+   ```
+
+## Example output of `snapshot.js`
+
 ```
 Fetching accounts at block #12268835 (0x1eccd6bc65e97cd797ac8c92d064a5b73bf3d50f777db1df4d96b3a90ce6173b)
 3906 accounts Saved snapshots/12268835.json

@@ -3,10 +3,11 @@
 // Merges every *.json in each snapshot-<n>/ directory into snapshot-<n>.json as { address: balance }.
 // Accepts full snapshots ({ accounts: [...] }, balance = free + reserved) and plain { address: balance } maps.
 // Addresses are re-encoded with the Robonomics SS58 prefix (32).
-// Addresses with a balance below 0.01 XRT (including zero) are dropped. Balances for the same address are summed and written as decimal strings.
+// Service accounts (pallet, parachain sovereign and parent accounts, see lib.js) and addresses with a balance below 0.01 XRT (including zero) are dropped. Balances for the same address are summed and written as decimal strings.
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { decodeAddress, encodeAddress } from '@polkadot/util-crypto';
+import { classifyAccount } from './lib.js';
 
 const SS58_ROBONOMICS = 32;
 const MIN_BALANCE = 10n ** 7n; // 0.01 XRT
@@ -36,7 +37,7 @@ for (const dir of dirs.map((d) => d.replace(/\/+$/, ''))) {
     }
   }
   for (const [address, value] of Object.entries(balances)) {
-    if (BigInt(value) < MIN_BALANCE) delete balances[address];
+    if (BigInt(value) < MIN_BALANCE || classifyAccount(decodeAddress(address))) delete balances[address];
   }
   const out = `${dir}.json`;
   writeFileSync(out, JSON.stringify(balances, null, 2) + '\n');
