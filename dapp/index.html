@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>XRT Claim — Polkadot Asset Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-logo">XRT</div>
+      <h1>XRT Kusama Snapshot Claim</h1>
+    </header>
+
+    <main class="main">
+      <div class="context-card">
+        <strong>Robonomics Kusama XRT moves to Polkadot Asset Hub.</strong>
+        Holders in the snapshot taken at Robonomics Kusama block <strong>12,268,835</strong> can claim the same XRT
+        balance on Polkadot Asset Hub with a <strong>20% bonus</strong>.
+        <ul>
+          <li>Claim from the same account that held XRT at the snapshot.</li>
+          <li>That account needs a little DOT on Polkadot Asset Hub for the fee (about 0.006 DOT).</li>
+          <li>Claim contract: <code id="contract"></code></li>
+        </ul>
+      </div>
+
+      <h2 class="section-heading">Claim your XRT</h2>
+      <p class="section-subtitle">Connect your Polkadot wallet to check your snapshot balance and claim.</p>
+
+      <div class="wallet-card">
+        <div class="wallet-label">Polkadot wallet</div>
+        <button id="connect" type="button">Connect wallet</button>
+        <p id="status" role="status"></p>
+        <ul id="wallets"></ul>
+      </div>
+
+      <ul id="accounts" aria-live="polite"></ul>
+    </main>
+
+    <footer class="footer">
+      Balances come from the Robonomics Kusama parachain, Kusama Asset Hub and Basilisk at block 12,268,835.<br />
+      Works with Polkadot.js, Talisman, SubWallet, Nova Wallet, Fearless, Enkrypt and PolkaGate.
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

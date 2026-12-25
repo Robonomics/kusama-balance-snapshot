@@ -4,14 +4,19 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test",
+    "dapp:dev": "vite dapp",
+    "dapp:build": "vite build dapp"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@polkadot/api": "^17.0.1",
-    "@openzeppelin/merkle-tree": "^1.0.8"
+    "@openzeppelin/merkle-tree": "^1.0.8",
+    "@polkadot/api": "^17.0.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
   }
 }

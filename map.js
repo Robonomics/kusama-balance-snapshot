@@ -5,14 +5,9 @@
 // Accounts ending with twelve 0xEE bytes map to their first 20 bytes; others to the last 20 bytes of keccak256(accountId).
 // Balances of accounts that map to the same H160 are summed.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { decodeAddress, ethereumEncode, keccakAsU8a } from '@polkadot/util-crypto';
+import { toH160 } from './h160.js';
 
-const isEthDerived = (id) => id.subarray(20).every((b) => b === 0xee);
-
-export const toH160 = (address) => {
-  const id = decodeAddress(address);
-  return ethereumEncode(isEthDerived(id) ? id.subarray(0, 20) : keccakAsU8a(id, 256).subarray(12));
-};
+export { toH160 };
 
 const isMain = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href;
 if (isMain) {
