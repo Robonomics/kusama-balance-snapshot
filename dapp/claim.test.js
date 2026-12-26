@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { StandardMerkleTree } from '@openzeppelin/merkle-tree';
 import { toH160 } from '../h160.js';
-import { entryFor, hasClaimedCalldata, migrateCalldata, payout, revertReason } from './claim.js';
+import { claimProblem, entryFor, hasClaimedCalldata, migrateCalldata, payout } from './claim.js';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}`, import.meta.url)));
 
@@ -45,8 +45,15 @@ test('payout adds the 20% bonus with integer division', () => {
   assert.equal(payout('9'), 10n);
 });
 
-test('revert data is mapped to a reason', () => {
-  assert.match(revertReason('0x646cf558'), /already claimed/);
-  assert.match(revertReason('0x09bde339'), /proof/);
-  assert.match(revertReason('0x'), /cannot pay out/);
+test('claim problems are reported most specific first', () => {
+  const dot = (v) => `${v} planck`;
+  const ok = { failure: undefined, free: 200n, need: 162n, held: 10_000_000_000n, due: 9_000_000_000n, dot };
+  assert.equal(claimProblem(ok), undefined);
+  assert.match(claimProblem({ ...ok, failure: '0x646cf558', free: 0n }), /already claimed/);
+  assert.match(claimProblem({ ...ok, failure: '0x09bde339' }), /proof/);
+  // an empty revert is what both a DOT-less account and an underfunded contract produce
+  assert.match(claimProblem({ ...ok, failure: '0x', free: 0n, due: 20_000_000_000n }), /has 0 planck .* at least 162 planck/);
+  assert.match(claimProblem({ ...ok, failure: 'revive.StorageDepositNotEnoughFunds', free: 100n }), /at least 162 planck/);
+  assert.match(claimProblem({ ...ok, failure: '0x', due: 20_000_000_000n }), /holds 10 XRT .* claim of 20 XRT/);
+  assert.match(claimProblem({ ...ok, failure: '0x' }), /would fail \(0x\)/);
 });

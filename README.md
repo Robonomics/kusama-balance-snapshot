@@ -11,10 +11,10 @@ checks, and the claim dapp.
 
 **[Open the claim dapp on GitHub Pages](https://airalab.github.io/kusama-balance-snapshot/)**
 
-The same build on IPFS (CID `QmRBZiZVU5bsHLgh8axdjx4jvPCbxQCnTGqYBTMNGcn4yJ`):
+The same build on IPFS (CID `QmSa96pbo5mpacZr2XwqLAAHLkZKAhq9GonijMnQK9KjFV`):
 
-- https://dweb.link/ipfs/QmRBZiZVU5bsHLgh8axdjx4jvPCbxQCnTGqYBTMNGcn4yJ/
-- https://ipfs.io/ipfs/QmRBZiZVU5bsHLgh8axdjx4jvPCbxQCnTGqYBTMNGcn4yJ/
+- https://dweb.link/ipfs/QmSa96pbo5mpacZr2XwqLAAHLkZKAhq9GonijMnQK9KjFV/
+- https://ipfs.io/ipfs/QmSa96pbo5mpacZr2XwqLAAHLkZKAhq9GonijMnQK9KjFV/
 
 How to claim:
 
@@ -25,7 +25,8 @@ How to claim:
 
 Good to know:
 
-- The account needs about 0.006 DOT on Polkadot Asset Hub for the fee and storage deposit.
+- The account needs about 0.02 DOT on Polkadot Asset Hub: 0.01 DOT so that it exists there and can receive XRT, plus
+  the fee and storage deposit. An account without DOT cannot claim.
 - Ethereum wallets such as MetaMask cannot claim. Snapshot accounts are Substrate accounts, and the claim must be
   signed by the same key.
 - Multisig and proxy accounts cannot claim through the dapp.
